@@ -547,3 +547,24 @@ button.apagar-tudo { background: transparent; color: var(--perigo); border: 1.5p
   text-align: center;
 }
 .aviso.mostra { opacity: 1; transform: translate(-50%, 0); }
+
+/* lucro por operadora */
+.clicavel { cursor: pointer; }
+.ver-op { display: block; margin-top: 2px; font-size: 12px; opacity: .9; text-decoration: underline; cursor: pointer; }
+.col.dir .ver-op { text-align: right; }
+.tela { position: fixed; inset: 0; z-index: 8; overflow-y: auto; background: var(--fundo); }
+.tela[hidden] { display: none; }
+.tela-topo { position: sticky; top: 0; display: flex; align-items: center; gap: 10px; padding: calc(12px + env(safe-area-inset-top)) 12px 12px; background: var(--cor); color: #fff; }
+.tela-topo h1 { margin: 0; font-size: 19px; }
+.tela-topo p { margin: 2px 0 0; font-size: 13px; opacity: .85; text-transform: capitalize; }
+.voltar { width: 40px; height: 40px; padding: 0; margin: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; display: flex; align-items: center; justify-content: center; }
+.voltar svg { width: 22px; height: 22px; }
+.tela-corpo { padding: 14px 14px calc(24px + env(safe-area-inset-bottom)); }
+.op-linha { background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); padding: 12px 14px; margin-top: 10px; }
+.op-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.op-topo strong { font-size: 16px; }
+.op-lucro { font-size: 17px; font-weight: 700; color: var(--cor); white-space: nowrap; }
+.op-sub { display: flex; justify-content: space-between; margin-top: 2px; font-size: 13px; color: var(--suave); }
+.op-barra { height: 6px; border-radius: 3px; background: var(--borda); margin-top: 8px; overflow: hidden; }
+.op-barra i { display: block; height: 100%; background: var(--cor); border-radius: 3px; }
+.tela-vazia { text-align: center; color: var(--suave); padding: 30px 10px; }

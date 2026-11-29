@@ -48,7 +48,8 @@
         </div>
         <div class="col dir">
           <div class="rotulo">Lucro <button type="button" class="btn-olho" id="btnOlhoLucro" aria-label="Ocultar lucro" aria-pressed="false"></button></div>
-          <strong id="lucroHoje">0 Kz</strong>
+          <strong id="lucroHoje" class="clicavel" role="button" tabindex="0" aria-label="Ver lucro por operadora">0 Kz</strong>
+          <span id="verPorOp" class="ver-op" role="button" tabindex="0">Ver por operadora ›</span>
         </div>
       </div>
     </div>
@@ -244,6 +245,23 @@
       <button type="button" class="secundario" id="btnCancelarFoto">Cancelar</button>
       <button type="button" class="principal" id="btnGuardarFoto">Guardar</button>
     </div>
+  </div>
+</div>
+
+<div id="telaLucro" class="tela" hidden>
+  <header class="tela-topo">
+    <button type="button" id="btnVoltarLucro" class="voltar" aria-label="Voltar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div><h1>Lucro por operadora</h1><p id="dataTelaLucro"></p></div>
+  </header>
+  <div class="tela-corpo">
+    <div class="cartao total painel">
+      <div class="rotulo">Lucro de hoje</div>
+      <strong id="lucroTotalTela">0 Kz</strong>
+      <span id="nTelaLucro"></span>
+    </div>
+    <div id="listaLucroOp"></div>
   </div>
 </div>
 

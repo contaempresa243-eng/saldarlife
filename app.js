@@ -248,6 +248,7 @@
     $('#totalHoje').textContent = ocultoTotal ? '•••••• Kz' : kz(t.total);
     $('#nHoje').textContent = plural(t.n);
     $('#lucroHoje').textContent = ocultoLucro ? '•••••• Kz' : kz(t.lucro);
+    if (!$('#telaLucro').hidden) renderTelaLucro();
     $('#hojeDinheiro').textContent = kz(t.Dinheiro);
     $('#hojeTransferencia').textContent = kz(t['Transferência']);
     $('#hojeMulticaixa').textContent = kz(t.Multicaixa);
@@ -904,6 +905,48 @@
     baixar('saldar-life-vendas-' + hoje() + '.csv', '﻿' + linhas.join('\n'), 'text/csv;charset=utf-8');
     aviso('CSV criado ✓');
   });
+
+  /* ---------- lucro por operadora (ecrã) ---------- */
+  function renderTelaLucro() {
+    const lista = vendas.filter(v => ehMinha(v) && chave(v.ts) === hoje());
+    const mapa = new Map();
+    for (const v of lista) {
+      const k = v.tipo + '|' + v.operadora;
+      if (!mapa.has(k)) mapa.set(k, { nome: v.tipo + ' · ' + v.operadora, n: 0, vendido: 0, lucro: 0 });
+      const g = mapa.get(k);
+      g.n += 1;
+      g.vendido += v.valor;
+      g.lucro += lucroDe(v);
+    }
+    const grupos = [...mapa.values()].sort((a, b) => b.lucro - a.lucro);
+    const totalLucro = grupos.reduce((s, g) => s + g.lucro, 0);
+    const maximo = Math.max(1, ...grupos.map(g => g.lucro));
+    const mask = '•••••• Kz';
+    $('#dataTelaLucro').textContent = dataLonga(Date.now());
+    $('#lucroTotalTela').textContent = ocultoLucro ? mask : kz(totalLucro);
+    $('#nTelaLucro').textContent = ocultoLucro ? 'Lucro oculto: toca no olho da página Hoje para mostrar' : plural(new Set(lista.map(chaveVenda)).size);
+    $('#listaLucroOp').innerHTML = grupos.length ? grupos.map(g =>
+      '<div class="op-linha"><div class="op-topo"><strong>' + esc(g.nome) + '</strong><span class="op-lucro">' +
+      (ocultoLucro ? mask : esc(kz(g.lucro))) + '</span></div>' +
+      '<div class="op-sub"><span>' + g.n + (g.n === 1 ? ' item' : ' itens') + '</span><span>Vendido: ' +
+      (ocultoLucro ? mask : esc(kz(g.vendido))) + '</span></div>' +
+      (ocultoLucro ? '' : '<div class="op-barra"><i style="width:' + Math.max(3, Math.round(g.lucro / maximo * 100)) + '%"></i></div>') +
+      '</div>').join('') : '<p class="tela-vazia">Ainda não há vendas hoje.</p>';
+  }
+
+  function abrirTelaLucro() {
+    renderTelaLucro();
+    $('#telaLucro').hidden = false;
+    $('#telaLucro').scrollTop = 0;
+  }
+  const fecharTelaLucro = () => { $('#telaLucro').hidden = true; };
+
+  ['#lucroHoje', '#verPorOp'].forEach(id => {
+    $(id).addEventListener('click', abrirTelaLucro);
+    $(id).addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirTelaLucro(); } });
+  });
+  $('#btnVoltarLucro').addEventListener('click', fecharTelaLucro);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharTelaLucro(); });
 
   /* ---------- relatório do dia ---------- */
   const REL_CSS = '.rel{font-family:Arial,Helvetica,sans-serif;color:#111;font-size:13px}' +
