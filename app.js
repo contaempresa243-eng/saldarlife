@@ -941,7 +941,7 @@
   }
   const fecharTelaLucro = () => { $('#telaLucro').hidden = true; };
 
-  ['#lucroHoje', '#verPorOp'].forEach(id => {
+  ['#lucroHoje'].forEach(id => {
     $(id).addEventListener('click', abrirTelaLucro);
     $(id).addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirTelaLucro(); } });
   });

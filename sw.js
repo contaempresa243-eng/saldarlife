@@ -1,5 +1,5 @@
 // Muda este número sempre que atualizares algum ficheiro da app
-const CACHE = 'saldar-life-v23';
+const CACHE = 'saldar-life-v24';
 
 const FICHEIROS = [
   './',
